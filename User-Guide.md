@@ -1,3 +1,5 @@
+# A first script
+
 A hello world script for geoplotlib looks as follows:
 
 ```python
@@ -7,9 +9,7 @@ geoplotlib.scatter(thedata)
 geoplotlib.show()
 ```
 
-This will launch the geoplotlib window and plot the points on OpenStreetMap tiles, also allowing zooming and panning. Geoplotlib automatically handles the data loading, the map projection, downloading the map tiles and the graphics rendering with OpenGL.
-
-TODO: mouse and keyboard controls
+This will launch the geoplotlib window and plot the points on OpenStreetMap tiles, also allowing zooming and panning. geoplotlib automatically handles the data loading, the map projection, downloading the map tiles and the graphics rendering with OpenGL.
 
 The geoplotlib API is inspired by the matplotlib programming model. The visualization canvas is initially empty, and each command adds a new layer of graphics. The actual rendering happens when the show() function is called so the geoplotlib window is displayed.
 
@@ -17,7 +17,7 @@ The geoplotlib package provides several built-in visualizations:
 - scatter generates a scatter plot
 - markers allows to place custom markers on the map
 - hist produces a two-dimensional histogram of the data
-- kde generates a kernel density estimation (CIT needed) for the data points. The  kernel density estimation can be generated using statsmodels KDEMultivariate, or using a gaussian-smoothed histogram approximation
+- kde generates a kernel density estimation for the data points. The  kernel density estimation can be generated using statsmodels KDEMultivariate, or using a gaussian-smoothed histogram approximation
 - graph generates a graph connecting pairs of points
 - voronoi produces a voronoi tessellation of the data points using scipy. Optionally the voronoi cells can be shaded proportionally to their area
 - delaunay produces a delaunay triangulation of the data points using scipy. Optionally the triangulation edges can be shaded proportionally to their length
@@ -25,17 +25,17 @@ The geoplotlib package provides several built-in visualizations:
 - shapefiles can read and render geographical shapes in the shapefiles format. Optionally a mouseover tooltip can be attached to each shape
 
 # DataAccessObject
-Geoplotlib provides a DataAccessObject class which is the fundamental interface between the raw data and all the visualizations. A DataAccessObject is conceptually similar to a table with one column for each field and one row for each sample. This paradigm is very common in data analysis terminology, and is equivalent to ndarrays in numpy, and dataframes in pandas and R. A DataAccessObject can be initialized by reading a comma-separated values (csv) file with the built-in read_csv method, or can be constructed from a python dict in the form {'field_name': [value1, value2, ...], ...}, or from a pandas dataframe.
-The only two fields required are “lat” and “lon” corresponding to the geographic coordinates. Most of the built-in visualization implicitly refer to these two fields to locate entities in space.
+geoplotlib provides a DataAccessObject class which is the fundamental interface between the raw data and all the visualizations. A DataAccessObject is conceptually similar to a table with one column for each field and one row for each sample. This paradigm is very common in data analysis terminology, and is equivalent to ndarrays in numpy, and dataframes in pandas and R. A DataAccessObject can be initialized by reading a comma-separated values (csv) file with the built-in read_csv method, or can be constructed from a python dict in the form ```{'field_name': [value1, value2, ...], ...}```, or from a pandas dataframe.
+The only two fields required are "lat" and "lon" corresponding to the geographic coordinates. Most of the built-in visualization implicitly refer to these two fields to locate entities in space.
 DataAccessObject also provides a few method for basic data wrangling, such as filtering, grouping, renaming and deleting rows and columns.
 
 # Tiles providers
 By default, geoplotlib uses map tiles from [MapQuest](http://developer.mapquest.com/web/products/open/map), but any OpenStreetMap tile server can be configured using the tile_provided method. A number of common free tiles providers are supported, including [Stamen Watercolor](http://maps.stamen.com/watercolor), [Stamen Toner](http://maps.stamen.com/toner), [Stamen Toner Lite](http://maps.stamen.com/toner-lite), [CartoDB Positron and DarkMatter](http://cartodb.com/basemaps/). Please make sure to check the tile usage policy for the server you use, and make sure to provide attribution as needed.
 
-To change provider use the geoplotlib.tiles_provider method and one of the following: `toner, toner-lite, watercolor, positron, darkmatter, mapquest'
+To change provider use the geoplotlib.tiles_provider method and one of the following: ```toner, toner-lite, watercolor, positron, darkmatter, mapquest```
 
 # Defining custom layers
-The built-in visualizations provide some commonly used tools for geographical data visualization. Geoplotlib allows to define complex data visualizations by defining custom layers. In order to generate a new visualization, a new class extending BaseLayer must be defined. The custom layer must at least define an invalidate and a draw methods. The invalidate method is called each time the map projection must be recalculated, which typically happens each time that the map zoom level changes. The invalidate method receives a Projection object, which provides methods for transforming the data points from the geographic coordinates to screen coordinates. The screen coordinates can then be passed to a BatchPainter object for the rendering. A BatchPainter allows to draw OpenGL primitives such as points, lines and polygons with high performance. [TODO: more batchpainter details?]
+The built-in visualizations provide some commonly used tools for geographical data visualization. geoplotlib allows to define complex data visualizations by defining custom layers. In order to generate a new visualization, a new class extending BaseLayer must be defined. The custom layer must at least define an invalidate and a draw methods. The invalidate method is called each time the map projection must be recalculated, which typically happens each time that the map zoom level changes. The invalidate method receives a Projection object, which provides methods for transforming the data points from the geographic coordinates to screen coordinates. The screen coordinates can then be passed to a BatchPainter object for the rendering. A BatchPainter allows to draw OpenGL primitives such as points, lines and polygons with high performance.
 The draw method is called at each frame, and typically calls the batch_draw method of the painter prepared during invalidate.
 The following is a complete example of a custom layer, which simply draws samples as points:
 
@@ -88,15 +88,16 @@ Screenshots can be taken using the screenshot method, for example to combine the
 
 # Colormaps
 Colormaps are used to convert real values to colors. Colormaps are used in some of the built-in visualizations such as histogram and kernel density, and can be used in custom layers as well.
-Geoplotlib supports both continuous and categorical colormaps. The continuos color scales are generated from matplotlib colormaps [http://matplotlib.org/examples/color/colormaps_reference.html] (TODO: will this change?).
+geoplotlib supports both continuous and categorical colormaps. The continuous color scales are generated from matplotlib [colormaps](http://matplotlib.org/examples/color/colormaps_reference.html).
 The ColorMap class provides a to_color method that maps a real value to a color either in linear, log, and square root scales.
 Categorical colormaps can be generated using create_set_cmap and colorbrewer
 
 # Controlling the map view
 The view of the map is determined by the projection parameters: the latitude offset, the longitude offset and the zoom level. By default, the projection is chosen by fitting as close as possible all the points in the dataset. 
 The view can changed to a specific portion of the map by passing a BoundingBox object to the set_bbox method.
-A BoundingBox object defines the map view boundaries, and can be constructed in multiple ways. The most direct way is to specify two ranges of latitudes and longitudes. Alternatively, a BoundingBox can be constructed to fit a subset of points using the from_points methods. Finally, it can be also retrieved using the Nominatim reverse-geolocation webservice [http://wiki.openstreetmap.org/wiki/Nominatim] with the from_nominatim method.
-User Interface
+A BoundingBox object defines the map view boundaries, and can be constructed in multiple ways. The most direct way is to specify two ranges of latitudes and longitudes. Alternatively, a BoundingBox can be constructed to fit a subset of points using the from_points methods. Finally, it can be also retrieved using the [Nominatim reverse-geolocation webservice](http://wiki.openstreetmap.org/wiki/Nominatim) with the from_nominatim method.
+
+# Layers User Interface 
 geoplotlib provides a basic support for rendering and interacting with a user interface. The draw method received a ui_manager object, which allows to render on screen information. 
 Support for tooltips is provided by the HotspotManager class. A HotspotManager object can be initialized with screen regions connected with tooltips, which will appear on mouseover.
 Layers can be configured to react to specific key presses by defining a on_key_release method, which is called when a key is released. This allows to accept user input and create interactive visualizations.

@@ -1,13 +1,13 @@
 # Table of Contents
-- [A first script](#A first script)
-- [Keyboard controls](# Keyboard controls)
-- [Loading data](# Loading data)
-- [Tiles providers](# Tiles providers)
-- [Defining custom layers](# Defining custom layers)
-- [Animation](# Animation)
-- [Colormaps](# Colormaps)
-- [Controlling the map view](# Controlling the map view)
-- [Adding interactivity to layers](# Adding interactivity to layers)
+- [A first script](#a-first-script)
+- [Keyboard controls](#keyboard-controls)
+- [Loading data](#loading-data)
+- [Tiles providers](#tiles-providers)
+- [Defining custom layers](#defining-custom-layers)
+- [Animation](#animation)
+- [Colormaps](#colormaps)
+- [Controlling the map view](#controlling-the-map-view)
+- [Adding interactivity to layers](#adding-interactivity-to-layers)
 
 # A first script
 

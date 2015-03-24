@@ -135,4 +135,4 @@ Support for tooltips is provided by the ``HotspotManager`` class. A ``HotspotMan
 Layers can be configured to react to specific key presses by defining a ``on_key_release`` method, which is called when a key is released. This allows to accept user input and create interactive visualizations.
 
 # API reference
-Please refer to andrea-cuttone.github.io/geoplotlib/
+Please refer to https://andrea-cuttone.github.io/geoplotlib/

@@ -8,6 +8,7 @@
 - [Colormaps](#colormaps)
 - [Controlling the map view](#controlling-the-map-view)
 - [Adding interactivity to layers](#adding-interactivity-to-layers)
+- [API reference](#api-reference)
 
 # A first script
 
@@ -132,3 +133,6 @@ A ``BoundingBox`` object defines the map view boundaries, and can be constructed
 
 Support for tooltips is provided by the ``HotspotManager`` class. A ``HotspotManager`` object can be initialized with screen regions connected with tooltips, which will appear on mouseover.
 Layers can be configured to react to specific key presses by defining a ``on_key_release`` method, which is called when a key is released. This allows to accept user input and create interactive visualizations.
+
+# API reference
+Please refer to andrea-cuttone.github.io/geoplotlib/

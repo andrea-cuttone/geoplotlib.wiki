@@ -17,7 +17,7 @@ A hello world script for *geoplotlib* looks as follows:
 ```python
 import geoplotlib
 thedata = geoplotlib.utils.read_csv('helloworld.csv')
-geoplotlib.scatter(thedata)
+geoplotlib.dot(thedata)
 geoplotlib.show()
 ```
 
@@ -26,7 +26,7 @@ This will launch the *geoplotlib* window and plot the points on OpenStreetMap ti
 The *geoplotlib* API is inspired by the matplotlib programming model. The visualization canvas is initially empty, and each command adds a new layer of graphics. The actual rendering happens when the ``show`` method is called so the geoplotlib window is displayed.
 
 The *geoplotlib* package provides several built-in visualizations:
-- ``scatter`` generates a scatter plot
+- ``dot`` generates a dot density map
 - ``markers`` allows to place custom markers on the map
 - ``hist`` produces a two-dimensional histogram of the data
 - ``kde`` generates a kernel density estimation for the data points. The  kernel density estimation can be generated using [statsmodels KDEMultivariate](http://statsmodels.sourceforge.net/devel/generated/statsmodels.nonparametric.kernel_density.KDEMultivariate.html), or using a gaussian-smoothed histogram approximation

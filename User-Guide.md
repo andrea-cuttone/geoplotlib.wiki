@@ -54,7 +54,7 @@ The only two fields required are ``lat`` and ``lon`` corresponding to the geogra
 ``DataAccessObject`` also provides a few method for basic data wrangling, such as filtering, grouping, renaming and deleting rows and columns.
 
 # Tiles providers
-By default, *geoplotlib* uses map tiles from [MapQuest](http://developer.mapquest.com/web/products/open/map), but any OpenStreetMap tile server can be configured using the `tile_provider` method. A number of common free tiles providers are supported, including [Stamen Watercolor](http://maps.stamen.com/watercolor), [Stamen Toner](http://maps.stamen.com/toner), [Stamen Toner Lite](http://maps.stamen.com/toner-lite), [CartoDB Positron and DarkMatter](http://cartodb.com/basemaps/). Please make sure to check the tile usage policy for the server you use, and make sure to provide attribution as needed.
+By default, *geoplotlib* uses map tiles from [MapQuest](http://developer.mapquest.com/web/products/open/map), but any OpenStreetMap tile server can be configured using the `tiles_provider` method. A number of common free tiles providers are supported, including [Stamen Watercolor](http://maps.stamen.com/watercolor), [Stamen Toner](http://maps.stamen.com/toner), [Stamen Toner Lite](http://maps.stamen.com/toner-lite), [CartoDB Positron and DarkMatter](http://cartodb.com/basemaps/). Please make sure to check the tile usage policy for the server you use, and make sure to provide attribution as needed.
 
 To change provider use the ``tiles_provider`` method and one of the following: ```toner, toner-lite, watercolor, positron, darkmatter, mapquest```
 
